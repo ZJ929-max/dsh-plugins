@@ -15,7 +15,7 @@
 2. 元包依赖四个插件，全部固定到 40 位 commit：dsh-tool-fold、dsh-bili-peek、dsh-view-image、dsh-agent-bus。
 3. `index.json` 是 format 1，收录五个插件（多一个仅索引的 dsh-tokeneconomizer），已用 DSH 自带解析器校验通过。
 4. 四个 patch 文件与插件仓库的 `cordis.patch.yml` **语义逐字段相等**（见 §6）。
-5. 未执行 `install_bundle`，未改 profile，未碰 `C:\Users\zij10\.dsh`，未改任何插件源码。
+5. 未执行 `install_bundle`，未改 profile，未碰 `%USERPROFILE%\.dsh`，未改任何插件源码。
 6. 账号动作（建 GitHub 空仓、push、发布索引 URL）全部留待下一轮，需要人类操作或授权。
 
 ## 2. 目录
@@ -175,7 +175,7 @@ target dsh-tokeneconomizer→ git+https://github.com/ZJ929-max/tokeneconomizer-d
 
 1. **建仓（阻塞发布）**：dsh-tool-fold、dsh-bili-peek、dsh-view-image、dsh-agent-bus、dsh-plugins 五个空仓。需要人类在 GitHub UI 建，或提供 token；本轮未做任何账号操作。建仓时不要勾 README / .gitignore / license：本地 commit 的 SHA 才会在 push 后保持不变；若远端先有提交、必须 force push 才能替换，SHA 变了就要把依赖串、索引和 patch 头三处一起重钉。
 2. **索引托管 URL**：默认 `raw.githubusercontent.com/.../main/index.json`；raw 有缓存延迟，可改 GitHub Pages。等仓库有 main 分支后再写进 README 的可用状态。
-3. **端到端安装实测**：在一次性 profile（不碰 `C:\Users\zij10\.dsh`）里装元包，核对四个工具面、四个 id、以及互斥双装的实际行为。
+3. **端到端安装实测**：在一次性 profile（不碰 `%USERPROFILE%\.dsh`）里装元包，核对四个工具面、四个 id、以及互斥双装的实际行为。
 4. **官方解析器进 CI**：先验证 `@deepseek-ai/dsh-plugin-market-index` 的公网 npm 可用性与版本。
 5. **发布前清理**：agent-bus 的 `private: true`；元包 `index.json` 的 `publishTimestamp` 是否改用实际的发布时间（当前用的是对应 commit 的时间）。
 6. **图标**：如需要 Discover 图标，给每个插件加托管 SVG/PNG 并填 `icon`；不阻塞功能。
@@ -192,7 +192,7 @@ target dsh-tokeneconomizer→ git+https://github.com/ZJ929-max/tokeneconomizer-d
 ## 9. 验收清单（交给 lead）
 
 - [x] `plugin-pack/` 下文件齐全：package.json、patches/*.yml、index.json、README、LICENSE、AI-DISCLOSURE、DESIGN-NOTES、.gitignore、CI、scripts。
-- [x] 未 `git init`；未执行 `install_bundle`；未改 profile 或 `C:\Users\zij10\.dsh`；未改四个插件目录。
+- [x] 未 `git init`；未执行 `install_bundle`；未改 profile 或 `%USERPROFILE%\.dsh`；未改四个插件目录。
 - [x] `index.json` 通过 DSH 自带 `parseMarketIndex`；四个 patch 与插件源文件语义相等；四个依赖 pin 通过 `parseInstallSpec` / `pinnedGitOrigin`。
 - [ ] 远端仓库与索引 URL 上线（下一轮，需要人类）。
 - [ ] 一次性 profile 的端到端安装实测（下一轮）。
