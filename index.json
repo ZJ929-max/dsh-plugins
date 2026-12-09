@@ -52,11 +52,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1795157729,
+          "publishTimestamp": 1796738764,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/dsh-view-image",
-            "commit": "5d220e6ca4a83a73c251887eb511a86c0360a4db"
+            "commit": "b3b279bc4b4a74b96d5dbf3787267e709ad6a257"
           }
         }
       ]
@@ -78,11 +78,11 @@
       "versions": [
         {
           "version": "1.10.1",
-          "publishTimestamp": 1796647078,
+          "publishTimestamp": 1796738770,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/dsh-agent-bus",
-            "commit": "1917e5d301dce124c3401cfa41c087aca175497b"
+            "commit": "d6ac437b7592adbf1ee8219819f3504534b0a8a8"
           }
         }
       ]
@@ -104,11 +104,11 @@
       "versions": [
         {
           "version": "0.3.3",
-          "publishTimestamp": 1795580678,
+          "publishTimestamp": 1796738946,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/tokeneconomizer-dsh",
-            "commit": "99ce68b9f5ee6f08e864cf64720b071513db103a"
+            "commit": "83f658c8a74e8324c14768b127555147c3d32939"
           }
         }
       ]

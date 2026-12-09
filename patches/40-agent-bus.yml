@@ -1,6 +1,6 @@
 # dsh-agent-bus 1.2.0 — 同一 profile 内的跨会话消息。
 # 逐行照抄自插件仓库的 cordis.patch.yml：
-# https://github.com/ZJ929-max/dsh-agent-bus/blob/1917e5d301dce124c3401cfa41c087aca175497b/cordis.patch.yml
+# https://github.com/ZJ929-max/dsh-agent-bus/blob/d6ac437b7592adbf1ee8219819f3504534b0a8a8/cordis.patch.yml
 # id / name 必须与插件自己的 patch 完全一致，否则元包与单插件的互斥契约失效。
 - insert:
     - id: agent-bus
