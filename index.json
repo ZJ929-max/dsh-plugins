@@ -78,11 +78,11 @@
       "versions": [
         {
           "version": "1.12.0",
-          "publishTimestamp": 1796993158,
+          "publishTimestamp": 1796994106,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/dsh-agent-bus",
-            "commit": "a76f9d521027a04ee1c3fa628d6dc61915a68168"
+            "commit": "9c0c3469821768c806c0805c1ef39c93579238a7"
           }
         }
       ]
@@ -104,11 +104,11 @@
       "versions": [
         {
           "version": "0.3.3",
-          "publishTimestamp": 1796738946,
+          "publishTimestamp": 1796994088,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/tokeneconomizer-dsh",
-            "commit": "83f658c8a74e8324c14768b127555147c3d32939"
+            "commit": "dda5d1fcb740abd7c81cc5b64bc34f474ded762d"
           }
         }
       ]
@@ -156,11 +156,11 @@
       "versions": [
         {
           "version": "0.2.1",
-          "publishTimestamp": 1796990399,
+          "publishTimestamp": 1796994108,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/dsh-aegis",
-            "commit": "fae889abc1f951e482a4aa9bbf4dfdf271e168a9"
+            "commit": "967e3047ad8a622358af5134ca6f8be662b9a007"
           }
         }
       ]
