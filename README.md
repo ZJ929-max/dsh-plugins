@@ -97,7 +97,10 @@ plugin_manager { action: "install_bundle", target: "C:\\absolute\\path\\to\\dsh-
 ## 许可证与 AI 披露
 
 - 本仓库（元包 + 索引 + 文档）是 **MPL-2.0**，见 `LICENSE`。
-- 每个插件仓库各自带 MPL-2.0 `LICENSE` 与 `AI-DISCLOSURE.md`；本仓库不复制、不改变它们的许可证。
+- 六个插件的许可证**不统一**（2026-12-11 逐仓核对）：
+  - MPL-2.0 且带 `AI-DISCLOSURE.md`：`dsh-bili-peek`、`dsh-view-image`、`dsh-agent-bus`、`dsh-tokeneconomizer`
+  - MIT 且**暂无** `AI-DISCLOSURE.md`：`dsh-aegis`、`dsh-approval-reason-relay`（属已知差距，补上之前按现状描述）
+- 本仓库不复制、不改变它们的许可证。
 - 本仓库内容由 AI agent 起草、经人类审阅；详见 `AI-DISCLOSURE.md`。
 
 ## 目录
