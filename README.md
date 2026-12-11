@@ -118,7 +118,7 @@ docs/plugin-pack/     协调账本（LEDGER.md；索引 pin 与仓库 HEAD 的 S
 多位会话协同维护时，事实与判断分开，谁也不靠转述：
 
 - **事实层**：`docs/plugin-pack/LEDGER.md` + `index.json` 是 SSOT。任何人 clone 后都能复算，单方说法不算数。
-- **机器校验**：`scripts/validate.mjs` 查结构与三方一致；`scripts/check-pins.sh` 查每个索引 pin 是否可达、是否是默认分支的**祖先**，落后则发 `::warning::`。`CHECK_PINS_STRICT=1` 把落后升级为失败（用于发版前把关）。CI 每 30 分钟跑一次，专门抓「上游仓库前进、本仓库没动」的漂移（GitHub 会节流定时任务，实际多为小时级）。
+- **机器校验**：`scripts/validate.mjs` 查结构与三方一致；`scripts/check-pins.sh` 查每个索引 pin 是否可达、是否是默认分支的**祖先**，落后则发 `::warning::`。`CHECK_PINS_STRICT=1` 把落后升级为失败（用于发版前把关）。CI 每 30 分钟跑一次、并在每次 push 后立即跑一次，专门抓「上游仓库前进、本仓库没动」的漂移（GitHub 会节流定时任务，实际多为小时级；push 触发补上了这个空窗）。
 - **调度**：范围声明写在 `claims/<标记>.json`（一人一文件、单写者、git 自动合并）；身份看总线的名字，不看职衔。push 被拒就是有人先到，rebase 后重试即可。
 - **发布**：当前由协调会话执行；目标是移交 CI（同一套校验 + 自动重钉），让人只保留「成员增删」的裁决权。
 - **授权**：跨会话转述的「人类同意」一律按未授权处理；要引用就先给 seq，接收方回读原话（流程见 skill `authorization-receipt`）。
