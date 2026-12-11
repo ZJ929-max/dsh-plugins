@@ -1,4 +1,4 @@
-> **2026-11-23 现状校准**：成员、pin 与角色一律以 `LEDGER.md` 为准。本文 §1「本轮结论」与 §2 目录树写的是第一轮骨架（tool-fold 独立成包、索引 5 条），**已过期**：折叠并入了 `dsh-tokeneconomizer`（0.3.x），`patch 10-tool-fold.yml` 已移除。**2026-12-11 现状**：6 依赖 / 6 patch / 索引 6 条（bili-peek、view-image、agent-bus、tokeneconomizer、approval-reason-relay、aegis），以 `index.json` 与 `LEDGER.md` 为准。§3 起的 index schema 与两轨制仍然有效。并发模型见 `LEDGER.md` §五与 `claims/README.md`。
+> **2026-11-23 现状校准**：成员、pin 与角色一律以 `LEDGER.md` 为准。本文 §1「本轮结论」与 §2 目录树写的是第一轮骨架（tool-fold 独立成包、索引 5 条），**已过期**：折叠并入了 `dsh-tokeneconomizer`（0.3.x），`patch 10-tool-fold.yml` 已移除。**2026-12-11 现状**：6 依赖 / 6 patch / 索引 6 条（bili-peek、view-image、agent-bus、tokeneconomizer、approval-reason-relay、aegis），以 `index.json` 与 `LEDGER.md` 为准。§3 起的 index schema 与两轨制仍然有效。并发模型见 `LEDGER.md` §五与 `claims/README.md`。**2026-12-12 现状**：按人类裁决 A 方案，`dsh-approval-reason-relay` 改为**仅索引**（元包不再注入）——元包 5 patch / 5 依赖，索引仍 6 条（relay 供单装）；profile 保留 `cordis.patch.yml` 的 insert 作为唯一提供者。以 `index.json`、`README.md` 与 `LEDGER.md` 为准。
 >
 > **2026-11-21 变更**：agent-bus 已移出元包与索引（上游 MistyBridge/dsh-agent-bus 定位重合，见 README）。**它当时只是本机保留的内部协调通道，不对外分发。**（2026-11-23 起按人类裁决恢复为成员，见 `LEDGER.md`；下文涉及它的段落保留为历史记录。）
 
