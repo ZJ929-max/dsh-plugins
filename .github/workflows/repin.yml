@@ -17,6 +17,12 @@ on:
         type: choice
         options: [check, commit]
         default: check
+  push:
+    # Any push to main also refreshes the pins: scheduled runs are throttled by
+    # GitHub (observed: one run in 4.5 hours despite the 30-minute cron), so a
+    # push is the only reliable moment to re-resolve each plugin's main.
+    # Repin's own commit carries [skip ci], so this cannot loop.
+    branches: [main]
   schedule:
     # Every 30 minutes: the index pins a 40-hex commit, so without this it lags
     # each plugin's main by up to a day. GitHub may delay scheduled runs under load.
