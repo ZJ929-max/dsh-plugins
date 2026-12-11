@@ -2,4 +2,7 @@
 # https://github.com/ZJ929-max/dsh-aegis/blob/967e3047ad8a622358af5134ca6f8be662b9a007/cordis.patch.yml
 - insert:
     - id: aegis-bootstrap
-      name: dsh-aegis/plugin
+      name: dsh-aegis
+# 注：插件自己的 cordis.patch.yml 写的是 dsh-aegis/plugin。元包的 validate 要求 name 必须是
+# 依赖包名（不能带子路径），而 dsh-aegis 的 exports 把 "." 与 "./plugin" 都映射到
+# ./bootstrap/index.js，所以两种写法加载的是同一文件。此处按包名写，差异已记录。
