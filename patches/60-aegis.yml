@@ -1,5 +1,5 @@
-# dsh-aegis 0.1.0 — 加载门 + Native Cell + 运行时动态授权。
-# https://github.com/ZJ929-max/dsh-aegis/blob/main/cordis.patch.yml
+# dsh-aegis 0.2.1 — 加载门 + Native Cell + 运行时动态授权。
+# https://github.com/ZJ929-max/dsh-aegis/blob/967e3047ad8a622358af5134ca6f8be662b9a007/cordis.patch.yml
 - insert:
     - id: aegis-bootstrap
-      name: dsh-aegis
+      name: dsh-aegis/plugin
