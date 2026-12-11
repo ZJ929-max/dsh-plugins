@@ -33,9 +33,9 @@ git -C dsh-plugins checkout <40 位 commit>
 plugin_manager { action: "install_bundle", target: "C:\\absolute\\path\\to\\dsh-plugins" }
 ```
 
-元包的 `dependencies` 会把四个插件装进 profile 的 node_modules；真正让它们挂载的是 `patches/*.yml` 里的 insert 行。依赖本身不是独立的 bundle 层。
+元包的 `dependencies` 会把六个插件装进 profile 的 node_modules；真正让它们挂载的是 `patches/*.yml` 里的 insert 行。依赖本身不是独立的 bundle 层。
 
-> **前置条件（2026-11-20 实测）**：pnpm 默认禁止「依赖里的 git 子依赖」，会报 `ERR_PNPM_EXOTIC_SUBDEP`。元包依赖四个 git 插件，所以 profile 根目录的 `pnpm-workspace.yaml` 要加一行：`blockExoticSubdeps: false`；或安装时用 `dsh plugin --profile <name> install --config.blockExoticSubdeps=false`。**单插件安装（索引路径）不需要这行**。
+> **前置条件（2026-11-20 实测）**：pnpm 默认禁止「依赖里的 git 子依赖」，会报 `ERR_PNPM_EXOTIC_SUBDEP`。元包依赖六个 git 插件，所以 profile 根目录的 `pnpm-workspace.yaml` 要加一行：`blockExoticSubdeps: false`；或安装时用 `dsh plugin --profile <name> install --config.blockExoticSubdeps=false`。**单插件安装（索引路径）不需要这行**。
 
 装完应出现这些能力：`bili_search` / `bili_video` / `bili_comments`、`view_image`、`agent_bus_post` / `agent_bus_inbox` / `agent_bus_status`、`tokeneconomizer`（折叠已并入它：`{action:"fold"}` 看清单、`{action:"unfold", name:"…"}` 取回）、`dsh-approval-reason-relay`（拒绝审批时把理由回传给模型）、`dsh-aegis`（插件权限门 Broker + CLI）。
 
@@ -45,7 +45,7 @@ plugin_manager { action: "install_bundle", target: "C:\\absolute\\path\\to\\dsh-
 
 元包 insert 的 `id` 和单插件 insert 的 `id` **完全相同**：`bili-peek` / `view-image` / `agent-bus` / `tokeneconomizer` / `approval-reason-relay` / `aegis-bootstrap`。
 
-安装前自检：确认 profile 的 `dsh.profile.bundles` 里没有这四个 id 的单独来源，`package.json` 里也没有同名单插件依赖。规则是「同一 plugin id 只允许一个来源注入」。
+安装前自检：确认 profile 的 `dsh.profile.bundles` 里没有这六个 id 的单独来源，`package.json` 里也没有同名单插件依赖。规则是「同一 plugin id 只允许一个来源注入」。
 
 **不要把元包和任何单插件同时安装或启用。** 同一个 id 被两个 bundle insert 时，DSH 不会报错、也不会去重；loader 以 id 为键，后应用的那层生效——结果是静默覆盖，看起来像「插件没装上」。
 
@@ -67,7 +67,7 @@ plugin_manager { action: "install_bundle", target: "C:\\absolute\\path\\to\\dsh-
       - https://raw.githubusercontent.com/ZJ929-max/dsh-plugins/main/index.json
 ```
 
-3. 索引里每个版本都固定到 40 位 commit；客户端安装参数形如 `git+https://github.com/ZJ929-max/dsh-tool-fold.git#149d103...`。
+3. 索引里每个版本都固定到 40 位 commit；客户端安装参数形如 `git+https://github.com/ZJ929-max/<插件仓库>.git#<40 位 commit>`（具体值以 `index.json` 为准）。
 
 注意：
 
@@ -104,7 +104,7 @@ plugin_manager { action: "install_bundle", target: "C:\\absolute\\path\\to\\dsh-
 
 ```
 package.json          元包声明：dsh.bundle.patch + 跟 main 的依赖
-patches/*.yml         四个插件各自的 insert 行（照抄，保留原 id）
+patches/*.yml         六个插件各自的 insert 行（照抄，保留原 id）
 index.json            format 1 市场索引
 DESIGN-NOTES.md       索引 schema、版本策略、互斥规则、CI、验收证据
 AI-DISCLOSURE.md      AI 参与范围与未验证项
@@ -118,8 +118,8 @@ docs/plugin-pack/     协调账本（LEDGER.md；索引 pin 与仓库 HEAD 的 S
 多位会话协同维护时，事实与判断分开，谁也不靠转述：
 
 - **事实层**：`docs/plugin-pack/LEDGER.md` + `index.json` 是 SSOT。任何人 clone 后都能复算，单方说法不算数。
-- **机器校验**：`scripts/validate.mjs` 查结构与三方一致；`scripts/check-pins.sh` 查每个索引 pin 是否可达、是否是默认分支的**祖先**，落后则发 `::warning::`。`CHECK_PINS_STRICT=1` 把落后升级为失败（用于发版前把关）。CI 每天跑一次，专门抓「上游仓库前进、本仓库没动」的漂移。
-- **调度**：`LEDGER.md` §四 的角色表 + 租约。认领 = 改自己那行再 push；push 被拒就是有人先到，重读重写。角色可以是空的，空着代表此刻没人做，不代表失败。
+- **机器校验**：`scripts/validate.mjs` 查结构与三方一致；`scripts/check-pins.sh` 查每个索引 pin 是否可达、是否是默认分支的**祖先**，落后则发 `::warning::`。`CHECK_PINS_STRICT=1` 把落后升级为失败（用于发版前把关）。CI 每 30 分钟跑一次，专门抓「上游仓库前进、本仓库没动」的漂移（GitHub 会节流定时任务，实际多为小时级）。
+- **调度**：范围声明写在 `claims/<标记>.json`（一人一文件、单写者、git 自动合并）；身份看总线的名字，不看职衔。push 被拒就是有人先到，rebase 后重试即可。
 - **发布**：当前由协调会话执行；目标是移交 CI（同一套校验 + 自动重钉），让人只保留「成员增删」的裁决权。
 - **授权**：跨会话转述的「人类同意」一律按未授权处理；要引用就先给 seq，接收方回读原话（流程见 skill `authorization-receipt`）。
 
@@ -127,4 +127,4 @@ docs/plugin-pack/     协调账本（LEDGER.md；索引 pin 与仓库 HEAD 的 S
 
 - 端到端安装已在一次性 profile 实测通过（见 `DESIGN-NOTES.md` §8.5）：索引单装零配置；元包需 `blockExoticSubdeps: false` 前置。
 - `view-image` 的 patch 里 `codecDir` 是插件作者机器上的默认目录；其他机器可在 profile patch 覆盖，或把解码器放进 `PATH`。
-- `dsh-tokeneconomizer`（随元包，跟 main）：**工具裁剪只出建议、不自动删工具**；折叠（并入自 `dsh-lazy-tools`）在会话边界生效、被用过一次即永久免折；事实注入依赖仓库身份，换远端/换路径会重新学习。
+- `dsh-tokeneconomizer`（随元包，跟 main）：**裁剪与折叠默认都只提议**——`foldMode` 默认 `propose` 只写候选清单、不调用 `tools.restrict`，`apply` 才在会话边界施加限制；被调用过一次的工具从下一次会话起永久免折；`scripts/fold-restore.mjs` 是不经过工具表的逃生阀。事实注入依赖仓库身份，换远端/换路径会重新学习。
