@@ -1,6 +1,8 @@
 # dsh-plugins —— DSH 插件整合包
 
-> **状态：0.1.0 草稿。** 这个仓库同时是「一次装齐」的元包和「按需单装」的市场索引（format 1）。插件源码不在这里：每个插件仍然是独立仓库、独立版本、独立许可证。
+> **English:** A DeepSeek Harness plugin bundle + format-1 market index: install all at once, or pin each plugin to a commit.
+
+> **状态：0.1.0 —— 六个插件可用；aegis 仍是预览。** 这个仓库同时是「一次装齐」的元包和「按需单装」的市场索引（format 1）。插件源码不在这里：每个插件仍然是独立仓库、独立版本、独立许可证。
 >
 > 六个插件仓库与元包仓库已上线（ZJ929-max）：bili-peek、view-image、agent-bus、tokeneconomizer、approval-reason-relay、aegis。工具折叠已并入 `dsh-tokeneconomizer`，独立仓库 `dsh-lazy-tools` 暂停更新。元包对前四个跟 main；approval-reason-relay 与 aegis 钉 40 位 commit。索引侧统一按 40 位 commit 固定，供需要可复现版本的人单装。
 
