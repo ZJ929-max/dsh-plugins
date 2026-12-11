@@ -16,7 +16,11 @@ const GIT_PIN = /^github:([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)(?:#([0-9a-f]{40}))
 const PACKAGE_NAME = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/u;
 const SEMVER = /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/u;
 const COMMIT = /^[0-9a-f]{40}$/u;
-const RETIRED_INDEX_ONLY = new Set([]);
+// 只出现在市场索引、不作为元包依赖/patch 的插件（供单插件安装，不由元包注入）。
+// 2026-12-12：relay 按人类裁决移出元包（A 方案），仅保留索引条目。
+const INDEX_ONLY_PLUGINS = new Set(['dsh-approval-reason-relay']);
+// 兼容旧变量名（下面只用到新名）
+const RETIRED_INDEX_ONLY = INDEX_ONLY_PLUGINS;
 
 function localizedEn(value) {
   if (typeof value === "string") return value.trim() !== "";

@@ -26,7 +26,6 @@
         "./patches/30-view-image.yml",
         "./patches/40-agent-bus.yml",
         "./patches/50-tokeneconomizer.yml",
-        "./patches/55-approval-reason-relay.yml",
         "./patches/60-aegis.yml"
       ]
     }
@@ -36,7 +35,6 @@
     "dsh-view-image": "github:ZJ929-max/dsh-view-image",
     "dsh-tokeneconomizer": "github:ZJ929-max/tokeneconomizer-dsh",
     "dsh-agent-bus": "github:ZJ929-max/dsh-agent-bus",
-    "dsh-approval-reason-relay": "github:ZJ929-max/dsh-approval-reason-relay",
     "dsh-aegis": "github:ZJ929-max/dsh-aegis"
   },
   "engines": {
