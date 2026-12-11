@@ -77,12 +77,12 @@
       },
       "versions": [
         {
-          "version": "1.10.1",
-          "publishTimestamp": 1796738770,
+          "version": "1.11.0",
+          "publishTimestamp": 1796989977,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/dsh-agent-bus",
-            "commit": "d6ac437b7592adbf1ee8219819f3504534b0a8a8"
+            "commit": "931c7b73ee62b23dcc49848646ed884d04294a70"
           }
         }
       ]
@@ -155,12 +155,12 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1795658669,
+          "version": "0.2.1",
+          "publishTimestamp": 1796990399,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/dsh-aegis",
-            "commit": "9fbbb95867fba38795e8bc38978183a0f950881f"
+            "commit": "fae889abc1f951e482a4aa9bbf4dfdf271e168a9"
           }
         }
       ]
