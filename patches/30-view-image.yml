@@ -1,6 +1,6 @@
 # dsh-view-image 0.1.0 — 让 agent 看见更多图片格式。
 # 逐行照抄自插件仓库的 cordis.patch.yml：
-# https://github.com/ZJ929-max/dsh-view-image/blob/b3b279bc4b4a74b96d5dbf3787267e709ad6a257/cordis.patch.yml
+# https://github.com/ZJ929-max/dsh-view-image/blob/ec5138dca2a99841cf51f0814c0dbb9d76ac9023/cordis.patch.yml
 # codecDir 是插件作者机器上的默认目录；其他机器可在 profile patch 覆盖，或把解码器放进 PATH。
 - insert:
     - id: view-image

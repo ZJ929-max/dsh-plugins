@@ -26,11 +26,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1795157538,
+          "publishTimestamp": 1796994123,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/dsh-bili-peek",
-            "commit": "7f3850eae70129f71872d9c38da691b1e5919eda"
+            "commit": "86c27a3e81b647497dfb1b08ee42030856b4603c"
           }
         }
       ]
@@ -52,11 +52,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1796738764,
+          "publishTimestamp": 1796994119,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/dsh-view-image",
-            "commit": "b3b279bc4b4a74b96d5dbf3787267e709ad6a257"
+            "commit": "ec5138dca2a99841cf51f0814c0dbb9d76ac9023"
           }
         }
       ]
@@ -104,11 +104,11 @@
       "versions": [
         {
           "version": "0.3.3",
-          "publishTimestamp": 1796994088,
+          "publishTimestamp": 1796994126,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/tokeneconomizer-dsh",
-            "commit": "dda5d1fcb740abd7c81cc5b64bc34f474ded762d"
+            "commit": "986b0f36eb842253b42616d5c9591a117ac9be56"
           }
         }
       ]
@@ -130,11 +130,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1795619211,
+          "publishTimestamp": 1796994121,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/dsh-approval-reason-relay",
-            "commit": "2f8665cbc1395fe8e7a31732bcde4e2be94fecf8"
+            "commit": "b304306866d529bae743bb8021e851eced3a2799"
           }
         }
       ]
