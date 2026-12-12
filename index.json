@@ -26,11 +26,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1796994123,
+          "publishTimestamp": 1797091660,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/dsh-bili-peek",
-            "commit": "86c27a3e81b647497dfb1b08ee42030856b4603c"
+            "commit": "15b964d689c159514fbd793ce469a55315f9569c"
           }
         }
       ]
@@ -52,11 +52,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1796994119,
+          "publishTimestamp": 1797091624,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/dsh-view-image",
-            "commit": "ec5138dca2a99841cf51f0814c0dbb9d76ac9023"
+            "commit": "eed57434dfe3bffcbe4a22f2c241c5f2ea4e8c0f"
           }
         }
       ]
@@ -104,11 +104,11 @@
       "versions": [
         {
           "version": "0.3.3",
-          "publishTimestamp": 1796994126,
+          "publishTimestamp": 1797091670,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/tokeneconomizer-dsh",
-            "commit": "986b0f36eb842253b42616d5c9591a117ac9be56"
+            "commit": "c331d21865e57a1276e1b149d8395bc1ff9dd03c"
           }
         }
       ]
@@ -156,11 +156,11 @@
       "versions": [
         {
           "version": "0.2.1",
-          "publishTimestamp": 1796994108,
+          "publishTimestamp": 1797091682,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/dsh-aegis",
-            "commit": "967e3047ad8a622358af5134ca6f8be662b9a007"
+            "commit": "4e8fa0ac853734f51a16cd11039f4790141972b6"
           }
         }
       ]
