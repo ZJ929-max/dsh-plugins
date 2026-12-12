@@ -1,6 +1,6 @@
 # dsh-bili-peek 0.1.0 — 只在被调用时才读 B 站。
 # 逐行照抄自插件仓库的 cordis.patch.yml：
-# https://github.com/ZJ929-max/dsh-bili-peek/blob/15b964d689c159514fbd793ce469a55315f9569c/cordis.patch.yml
+# https://github.com/ZJ929-max/dsh-bili-peek/blob/91d4998bb2052ea10bf8eb652a89680482feb52c/cordis.patch.yml
 - insert:
     - id: bili-peek
       name: dsh-bili-peek

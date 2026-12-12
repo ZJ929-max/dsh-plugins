@@ -26,11 +26,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1797091660,
+          "publishTimestamp": 1797092083,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/dsh-bili-peek",
-            "commit": "15b964d689c159514fbd793ce469a55315f9569c"
+            "commit": "91d4998bb2052ea10bf8eb652a89680482feb52c"
           }
         }
       ]
@@ -52,11 +52,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1797091624,
+          "publishTimestamp": 1797092093,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/dsh-view-image",
-            "commit": "eed57434dfe3bffcbe4a22f2c241c5f2ea4e8c0f"
+            "commit": "4b008457b60a2ad4e14d697cce416fa268a63bde"
           }
         }
       ]
