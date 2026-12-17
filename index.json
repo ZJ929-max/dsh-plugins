@@ -77,12 +77,12 @@
       },
       "versions": [
         {
-          "version": "1.12.0",
-          "publishTimestamp": 1796994106,
+          "version": "1.17.0",
+          "publishTimestamp": 1797525730,
           "source": {
             "type": "git",
             "url": "https://github.com/ZJ929-max/dsh-agent-bus",
-            "commit": "9c0c3469821768c806c0805c1ef39c93579238a7"
+            "commit": "905f2f0a79d7c379e258cb1b7253c14f0218e61c"
           }
         }
       ]
